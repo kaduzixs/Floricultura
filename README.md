@@ -3,11 +3,11 @@
 Site institucional da Floricultura 4Centão, em Tatuí/SP, desenvolvido com Spring Boot e página estática responsiva.
 
 ## Identidade visual e recursos
-- Layout responsivo para desktop e celular, com identidade botânica em verde-floresta, tons naturais e detalhes florais.
+- Layout responsivo para desktop e celular, com identidade botânica em verde-floresta, vermelho e preto, com imagem de muro vivo/folhagem como referência visual.
 - Seções de apresentação, categorias, catálogo ilustrativo, serviços e contato.
 - Busca e filtros no catálogo, além de uma lista temporária de flores para consulta.
 - Links para telefone, Instagram e localização no Google Maps.
-- Imagens locais em `src/main/resources/static/img`.
+- Imagens locais em `src/main/resources/static/img`, incluindo `muro-verde.webp` como textura visual de folhagem.
 
 ## Executar
 1. Abra o projeto no IntelliJ IDEA.
