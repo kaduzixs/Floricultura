@@ -27,3 +27,14 @@ A página inicial está em `src/main/resources/static/index.html` e apresenta um
 - Instagram: https://www.instagram.com/floricultura4centao/
 
 Os preços, horários de funcionamento e disponibilidade não são informados no site; devem ser confirmados diretamente com a loja.
+
+## Publicar no Render com Docker
+
+O repositório inclui um `Dockerfile` na raiz. No Render:
+1. Crie um **Web Service** e conecte este repositório.
+2. Selecione **Docker** como ambiente.
+3. Deixe o **Dockerfile Path** como `./Dockerfile` e o **Docker Context** como `.`.
+4. O serviço usa a porta definida automaticamente pela variável `PORT` do Render.
+5. Se a aplicação usar PostgreSQL/Supabase, configure em **Environment** as variáveis `DB_USERNAME` e `DB_PASSWORD` e também a URL JDBC esperada pela configuração de banco do projeto.
+
+O Dockerfile compila o projeto com Maven e executa o JAR usando Java 21. Não é necessário configurar Build Command ou Start Command no Render quando o deploy usa Docker.
