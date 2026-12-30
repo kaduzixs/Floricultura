@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#10251a">
     <meta name="description" content="Floricultura 4Centão em Tatuí. Buquês, flores, plantas, paisagismo e jardinagem.">
     <title>Floricultura 4Centão | Natureza que floresce</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo-4centao.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -39,74 +40,61 @@
         @media(max-width:680px){.wrap{width:min(100% - 30px,520px)}.announcement{font-size:9px}.nav{height:70px}.mobile-toggle{display:block}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:20px 25px 25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.hero-inner{grid-template-columns:1fr;text-align:center;padding:60px 0 45px;gap:12px}.hero .eyebrow{justify-content:center}.hero-copy{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:310px}.hero-bouquet{width:245px}.hero-stamp{right:8%;bottom:15px;width:90px;height:90px;font-size:11px}.hero h1{font-size:50px}.trust-inner{grid-template-columns:1fr;gap:12px;padding:20px 0}.trust-item{justify-content:flex-start}.section{padding:68px 0}.categories{grid-template-columns:repeat(2,1fr);gap:12px}.category{padding:12px 8px 15px}.category strong{font-size:14px}.product-toolbar{align-items:stretch;flex-direction:column}.filter-row{order:2}.search{width:100%}.product-grid{gap:12px}.product{padding:9px}.product-info h3{font-size:17px}.story,.contact-grid{grid-template-columns:1fr}.story-visual{min-height:330px;order:2}.story-copy{order:1}.story-copy h2,.contact-copy h2{font-size:39px}.story-list{grid-template-columns:1fr 1fr}.service-grid{grid-template-columns:1fr}.service{padding:23px}.contact-card{padding:23px}.footer-top{flex-direction:column}.footer-bottom{flex-direction:column}.floating-instagram{right:15px;bottom:15px}}
         @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-        /* Identidade visual renovada: floresta, vermelho e preto */
-        :root{
-            --forest:#10251a;--forest2:#1d422b;--leaf:#71965d;--sage:#dce8d7;
-            --cream:#f4f5ef;--paper:#fffefa;--pink:#bd2636;--rose:#f4dadd;
-            --ink:#172019;--muted:#68736a;--gold:#c5a36b;--line:#dce3d9;
-            --shadow:0 22px 60px #10251a20
-        }
+        /* Identidade visual floral: verde, rosa e tons claros */
+        :root{--forest:#244b38;--forest2:#426d50;--leaf:#78966c;--sage:#e5eddf;--cream:#f8f6ef;--paper:#fffefa;--pink:#e98da0;--rose:#f9e5e8;--ink:#243329;--muted:#748077;--gold:#f2c75c;--line:#e8e8df;--shadow:0 18px 55px #233d2c12}
         body{background:var(--cream);color:var(--ink)}
-        .announcement{background:#080d0a;color:#f7f7f1}
-        .announcement span,.brand-mark,.hero h1 em,.hero-stamp span,.check{color:#ef6671}
-        header{background:#f5f6f0ed;border-bottom-color:#d8e0d5}
-        .brand,.brand-name small,.mobile-toggle{color:var(--forest)}
-        .brand-mark{border-color:#a8b9a6}
-        .navlinks a:hover{color:var(--pink)}
-        .nav-cta,.btn{background:#b51f31}
-        .nav-cta:hover,.btn:hover{background:#17251b;box-shadow:0 12px 24px #080d0a35}
-        .hero{
-            background:linear-gradient(90deg,rgba(5,17,10,.96) 0%,rgba(8,27,15,.88) 48%,rgba(8,27,15,.35) 100%),url('img/muro-verde.webp') center/cover no-repeat;
-        }
-        .hero:before,.hero:after{border-color:#ffffff24}
-        .eyebrow{color:#c8dfb8}
-        .hero h1 em{color:#ff8790}
-        .btn-light{background:#f5f5ed;color:#14251a}
-        .btn-light:hover{background:#bd2636;color:white}
-        .btn-outline{border-color:#ffffff9c}
-        .hero-stamp{background:#f4f5ef;color:#10251a}
-        .trust{background:#fffefa;border-color:#dce3d9}
-        .trust-icon,.contact-icon{background:#e0eadb;color:#1d422b}
-        .section h2,.story-copy h2,.contact-copy h2{color:#153321}
-        .kicker{color:#b51f31}
-        .category{background:#fffefa;border-color:#dce3d9}
-        .category:hover{border-color:#bd2636;box-shadow:0 16px 38px #10251a18}
-        .category-image{background:linear-gradient(145deg,#e4eddf,#f5e4e5)}
-        .products-section{background:#e8eee5}
-        .products-section:after{color:#cbd9c7}
-        .search:focus{border-color:#bd2636;box-shadow:0 0 0 3px #bd263620}
-        .filter{border-color:#cbd7c9;color:#314a38}
-        .filter.active,.filter:hover{background:#173a26;border-color:#173a26}
-        .product{background:#fffefa;border-color:#d9e2d7}
-        .product-visual{background:radial-gradient(circle,#fff 0%,#f4e6e5 62%,#dfeadd 100%)}
-        .product-info h3{color:#173a26}
-        .add{background:#e1eadc;color:#173a26}
-        .add:hover{background:#bd2636;color:white}
-        .story-visual{background:linear-gradient(145deg,rgba(10,35,20,.20),rgba(189,38,54,.12)),url('img/muro-verde.webp') center/cover no-repeat}
-        .story-visual:before{border-color:#ffffff8c}
-        .story-note{background:#fffefa;color:#173a26}
-        .services{background:#0a120d}
-        .services .section-head h2{color:#f7f8f2}
-        .services .section-head p,.service p{color:#c6d2c5}
-        .services .kicker{color:#ff8790}
-        .service{background:linear-gradient(145deg,#173a26,#10251a);border-color:#78966c55}
-        .service:hover{background:linear-gradient(145deg,#214c31,#142d1d);border-color:#bd2636}
-        .contact{background:#f7f8f2}
-        .contact-card{background:#e5ede1;border:1px solid #d2dfcf}
-        .contact-card:after{color:#cbdac7}
-        .btn-pink,.floating-instagram{background:#bd2636}
-        .btn-pink:hover,.floating-instagram:hover{background:#17251b}
-        .btn-soft{border-color:#a9bba7;color:#173a26}
-        footer{background:#070d09;color:#e4ece3}
-        .footer-brand .brand-mark{border-color:#6c8b70}
-        .cart-panel{background:#f7f8f2}
-        .cart-head h3{color:#173a26}
-        .close{background:#e0eadb;color:#173a26}
-        .remove{color:#bd2636}
-        .overlay{background:#050b07c9}
-        @media(max-width:680px){.navlinks{background:#f5f6f0}.hero{background-position:58% center}.hero-inner{padding-top:55px}}
-
-    </style>
+        .announcement{background:#244b38;color:#fff}
+        .announcement span,.brand-mark,.hero h1 em,.hero-stamp span,.check{color:#e98da0}
+        header{background:#f8f6efed;border-bottom-color:#e8e8df}
+        .brand,.brand-name small,.mobile-toggle{color:#244b38}
+        .navlinks a:hover{color:#d76e85}
+        .nav-cta,.btn{background:#244b38}
+        .nav-cta:hover,.btn:hover{background:#d76e85;box-shadow:0 12px 24px #d76e8530}
+        .hero{background:linear-gradient(115deg,#f8f1e8 0%,#f7e6e8 52%,#e8eee1 100%)}
+        .hero:before,.hero:after{border-color:#ffffff99}
+        .eyebrow{color:#b86678}
+        .hero h1,.section h2,.story-copy h2,.contact-copy h2{color:#244b38}
+        .hero h1 em{color:#d76e85}
+        .hero-copy{color:#657267}
+        .btn-light{background:#fffefa;color:#244b38;border:1px solid #e7e5d9}
+        .btn-light:hover{background:#d76e85;color:#fff}
+        .hero-stamp{background:#fffefa;color:#244b38}
+        .trust{background:#fffefa;border-color:#e8e8df}
+        .trust-icon,.contact-icon{background:#e5eddf;color:#244b38}
+        .kicker{color:#b86678}
+        .category{background:#fffefa;border-color:#e8e8df;color:#244b38}
+        .category:hover{border-color:#e5b9c2;box-shadow:0 18px 55px #233d2c12}
+        .category-image{background:linear-gradient(145deg,#f8e7e8,#e7eee1)}
+        .products-section{background:#eef2e9}
+        .filter{border-color:#d4dfd1;color:#536454}
+        .filter.active,.filter:hover{background:#244b38;border-color:#244b38;color:#fff}
+        .search:focus{border-color:#d98598;box-shadow:0 0 0 3px #d9859820}
+        .product{background:#fffefa;border-color:#e4e8df}
+        .product-visual{background:radial-gradient(circle,#fff 0%,#f8e8e8 60%,#e7eee2 100%)}
+        .product-info h3{color:#244b38}
+        .add{background:#e4eddf;color:#244b38}
+        .add:hover{background:#d76e85;color:#fff}
+        .story-visual{background:linear-gradient(145deg,#f5dfe4,#e4eddf)}
+        .story-note{background:#fffefa;color:#244b38}
+        .services{background:#244b38}
+        .services .section-head h2{color:#fff}
+        .services .section-head p,.service p{color:#d4dfd4}
+        .services .kicker{color:#ffd0d9}
+        .service{background:#ffffff0c;border-color:#ffffff2b}
+        .service:hover{background:#ffffff16;border-color:#ffffff55}
+        .contact{background:#fffefa}
+        .contact-card{background:#f7f3e9;border:1px solid #e8e8df}
+        .btn-pink,.floating-instagram{background:#d76e85}
+        .btn-pink:hover,.floating-instagram:hover{background:#244b38}
+        .btn-soft{border-color:#d8dfd5;color:#244b38}
+        footer{background:#1f3025;color:#e4ece3}
+        .cart-panel{background:#fffefa}
+        .cart-head h3{color:#244b38}
+        .close{background:#e5eddf;color:#244b38}
+        .remove{color:#d76e85}
+        .overlay{background:#17251b99}
+        @media(max-width:680px){.navlinks{background:#f8f6ef}.hero{background-position:center}.hero-inner{padding-top:55px}}
+</style>
 </head>
 <body>
 <div class="announcement">Um carinho em forma de flor <span>✿</span> Tatuí · São Paulo</div>
