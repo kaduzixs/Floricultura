@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jardim vivo | Floricultura 4Centão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;margin:0}
+        body{min-height:100vh;background:radial-gradient(ellipse at 30% 20%,#123d33,#06130f 55%,#030807);color:#effcf4;font:15px/1.6 Sora,sans-serif;overflow-x:hidden}
+        canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+        main{position:relative;display:grid;grid-template-columns:1.2fr minmax(300px,390px);gap:40px;align-items:center;max-width:1200px;min-height:100vh;margin:auto;padding:30px}
+        a{color:#9ff5c5}
+        h1{font-size:clamp(40px,6vw,78px);font-weight:800;line-height:1.05;letter-spacing:-.04em;background:linear-gradient(100deg,#fff,#7dffc0,#ff8fb1,#ffd66b,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cor 9s linear infinite}
+        @keyframes cor{to{background-position:300%}}
+        .anuncio p{max-width:440px;color:#b9d8c9;margin:16px 0;font-weight:300}
+        .vitrine{width:min(300px,70%);display:block;filter:drop-shadow(0 0 45px #ff4d7388);animation:flutua 5s ease-in-out infinite}
+        @keyframes flutua{50%{transform:translateY(-16px) rotate(2deg)}}
+        .chat{height:min(620px,85vh);display:flex;flex-direction:column;border-radius:28px;background:#ffffff0d;border:1px solid #8affc744;backdrop-filter:blur(14px);box-shadow:0 0 60px #2cffa022,inset 0 0 30px #ffffff08;overflow:hidden}
+        .topo{padding:16px 20px;border-bottom:1px solid #ffffff18;font-weight:600}
+        .topo small{display:block;font-weight:300;color:#9fc4b2;font-size:11px}
+        #msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+        .m{max-width:86%;padding:10px 14px;border-radius:18px;background:#ffffff14;white-space:pre-line;animation:surge .35s ease-out}
+        .m.eu{align-self:flex-end;background:linear-gradient(120deg,#1f9d6b,#c2486f)}
+        @keyframes surge{from{opacity:0;transform:translateY(12px) scale(.94)}}
+        .chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px}
+        button{font:inherit;color:inherit;cursor:pointer;border:1px solid #8affc755;background:transparent;border-radius:99px;padding:6px 13px;font-size:12px}
+        button:hover,button:focus-visible{background:#8affc722;box-shadow:0 0 16px #8affc766}
+        form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #ffffff18}
+        input{flex:1;min-width:0;font:inherit;color:inherit;background:#0006;border:1px solid #ffffff22;border-radius:99px;padding:10px 16px}
+        @media(max-width:780px){main{grid-template-columns:1fr;padding:24px 16px}.vitrine{width:200px;margin:auto}}
+        @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+</head>
+<body>
+<canvas id="jardim" aria-hidden="true"></canvas>
+<main>
+    <section class="anuncio">
+        <a href="index.html">← Voltar ao site</a>
+        <h1>Um jardim que floresce para você</h1>
+        <p>Toque na tela para plantar brilhos e chamar os beija-flores. Depois, conte no chat para quem são as flores.</p>
+        <img class="vitrine" src="img/buque-rosas.png" alt="Buquê de rosas vermelhas">
+    </section>
+    <section class="chat" aria-label="Chat da floricultura">
+        <div class="topo">✿ Assistente 4Centão<small>Respostas automáticas</small></div>
+        <div id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form id="form"><input id="txt" placeholder="Escreva sua mensagem" aria-label="Mensagem" autocomplete="off"><button>Enviar</button></form>
+    </section>
+</main>
+<script>
+    const $=id=>document.getElementById(id);
+    const respostas=[
+        [/namor|amor|romant|espos|marid/,'Para um amor, rosas vermelhas são o clássico. 🌹 Um buquê com mosquitinho fica lindo.',10],
+        [/anivers|amig|parab/,'Para aniversário ou amizade, girassóis ou um buquê misto trazem alegria. 🌻',45],
+        [/m[ãa]e|pai|v[óo]\b|av[óôo]/,'Para a família, tulipas ou um buquê em tons suaves são um carinho delicado. 🌷',330],
+        [/pre[çc]o|valor|quanto|entrega/,'Valores, entrega e disponibilidade são confirmados com a loja: (15) 3251-6609.',140],
+        [/endere|onde|local|fica/,'Rua Juvenal de Campos, 120, Tatuí - SP.',190],
+        [/jardim|paisag|planta/,'A loja também trabalha com plantas, paisagismo e jardinagem. 🌿',120],
+        [/\b(oi|ol[áa]|bom dia|boa)\b/,'Olá! 🌸 Para quem são as flores?',300]];
+    function fala(t,eu){const d=document.createElement('div');d.className='m'+(eu?' eu':'');d.textContent=t;$('msgs').append(d);$('msgs').scrollTop=1e6}
+    function envia(t){
+        fala(t,true);
+        const r=respostas.find(x=>x[0].test(t.toLowerCase()));
+        setTimeout(()=>{fala(r?r[1]:'Posso ajudar com presentes, endereço ou plantas. Para outros assuntos, ligue: (15) 3251-6609.');festa(innerWidth*Math.random(),innerHeight*Math.random(),r?r[2]:150)},500);
+    }
+    for(const c of ['Para meu amor','Aniversário','Para minha mãe','Preço','Onde fica?']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>envia(c);$('chips').append(b)}
+    $('form').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(t){envia(t);$('txt').value=''}};
+    fala('Olá! 🌸 Bem-vindo ao jardim da 4Centão. Para quem são as flores?');
+
+    const cv=$('jardim'),g=cv.getContext('2d');
+    const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W,H,flores=[],brilhos=[],aves=[];
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    function ajusta(){
+        const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+        const n=Math.max(7,W/90|0);
+        flores=Array.from({length:n},(_,i)=>({x:(i+.5)*W/n+rnd(-25,25),h:rnd(70,Math.min(230,H*.3)),r:rnd(16,30),cor:[340,355,45,285,20][i%5],f:rnd(0,6)}));
+    }
+    function festa(x,y,cor){for(let i=0;i<36;i++){const a=rnd(0,6.28),v=rnd(.5,4);brilhos.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:1,cor})}}
+    const topo=(f,t)=>({x:f.x+Math.sin(t+f.f)*12,y:H-f.h});
+    function elipse(x,y,rx,ry,a,cor){g.fillStyle=cor;g.beginPath();g.ellipse(x,y,rx,ry,a,0,6.29);g.fill()}
+    function flor(f,t){
+        const p=topo(f,t);
+        g.strokeStyle='#2f9e68';g.lineWidth=3;g.beginPath();g.moveTo(f.x,H);g.quadraticCurveTo(f.x-14,H-f.h/2,p.x,p.y);g.stroke();
+        elipse(f.x-16,H-f.h*.4,18,6,.6,'#247a52');
+        g.save();g.translate(p.x,p.y);g.rotate(Math.sin(t*.5+f.f)*.3);g.shadowBlur=22;g.shadowColor=`hsl(${f.cor} 95% 65%)`;
+        for(let camada=0;camada<2;camada++)for(let i=0;i<7;i++){const a=i*6.283/7+camada*.45,d=f.r*(camada?.4:.7);elipse(Math.cos(a)*d,Math.sin(a)*d,f.r*(camada?.45:.65),f.r*(camada?.25:.38),a,`hsl(${f.cor} 90% ${camada?76:60}%)`)}
+        elipse(0,0,f.r*.28,f.r*.28,0,'#ffe27a');g.restore();
+    }
+    function ave(b,t,dt){
+        b.espera-=dt;
+        if(b.espera<0){b.alvo=flores[Math.random()*flores.length|0];b.espera=rnd(2.5,5)}
+        const p=topo(b.alvo,t),lado=b.x<p.x?-1:1;
+        const dx=p.x+lado*(b.alvo.r+24)-b.x,dy=p.y-8+Math.sin(t*5+b.f)*5-b.y;
+        b.x+=dx*dt*1.6;b.y+=dy*dt*1.6;
+        if(Math.abs(dx)>8)b.dir=Math.sign(dx);else b.dir=-lado;
+        if(Math.random()<.25)brilhos.push({x:b.x-b.dir*22,y:b.y+6,vx:0,vy:.3,vida:.8,cor:b.cor});
+        const c=(l)=>`hsl(${b.cor} 85% ${l}%)`,asa=Math.sin(t*45);
+        g.save();g.translate(b.x,b.y);g.scale(b.dir,1);g.shadowBlur=14;g.shadowColor=c(60);
+        g.fillStyle=c(32);g.beginPath();g.moveTo(-12,2);g.lineTo(-34,14);g.lineTo(-30,3);g.fill();
+        elipse(0,3,17,8,-.25,c(48));elipse(4,6,10,4,-.25,'#e9fff4');elipse(14,-6,7,7,0,c(55));
+        g.strokeStyle='#ffe9b0';g.lineWidth=1.6;g.beginPath();g.moveTo(20,-6);g.lineTo(39,-3);g.stroke();
+        elipse(16,-8,1.6,1.6,0,'#02110b');
+        g.globalAlpha=.75;elipse(-4,-6-asa*8,7,19,-.7+asa*.8,c(75));g.restore();
+    }
+    function ponto(e){
+        if(e.target.closest('.chat,a'))return;
+        festa(e.clientX,e.clientY,rnd(0,360));
+        const perto=flores.reduce((a,f)=>Math.abs(f.x-e.clientX)<Math.abs(a.x-e.clientX)?f:a);
+        aves.forEach(b=>{b.alvo=perto;b.espera=3});
+    }
+    addEventListener('pointerdown',ponto);
+    addEventListener('resize',()=>{ajusta();aves.forEach(b=>b.espera=0)});
+    ajusta();
+    aves=[165,195,300].map((cor,i)=>({x:rnd(0,W),y:rnd(0,H/2),cor,dir:1,f:i*2,espera:0,alvo:flores[i]}));
+    const polen=Array.from({length:70},()=>({x:rnd(0,1),y:rnd(0,1),v:rnd(.005,.02),f:rnd(0,6)}));
+    let antes=0;
+    function quadro(ms){
+        const t=ms/1000,dt=Math.min(.05,t-antes);antes=t;
+        g.clearRect(0,0,W,H);
+        for(const p of polen){p.y=(p.y-p.v*dt+1)%1;g.globalAlpha=.3+.3*Math.sin(t*2+p.f);elipse(p.x*W+Math.sin(t+p.f)*15,p.y*H,1.8,1.8,0,'#c9ffe2')}
+        g.globalAlpha=1;
+        flores.forEach(f=>flor(f,t));
+        aves.forEach(b=>ave(b,t,dt));
+        brilhos=brilhos.filter(s=>s.vida>0);
+        for(const s of brilhos){s.x+=s.vx;s.y+=s.vy;s.vy+=.02;s.vida-=dt*.9;g.globalAlpha=Math.max(0,s.vida);elipse(s.x,s.y,2.5,2.5,0,`hsl(${s.cor} 100% 75%)`)}
+        g.globalAlpha=1;
+        if(!calmo)requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+</script>
+</body>
+</html>
